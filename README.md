@@ -15,8 +15,8 @@ Archivos (súbelos todos a la raíz del repositorio): `index.html`, `sw.js`, `sc
 2. **SQL Editor → New query**: pega `schema.sql` y pulsa **Run**.
 3. **Authentication → Users → Add user**: crea un correo y contraseña (marca **Auto confirm user**). Es la cuenta de la empresa para la base de datos.
 4. **Project Settings → API**: copia **Project URL** y **anon public key**.
-5. En el sistema: **Configuración → Base de datos**, pega URL, clave, correo y contraseña, y pulsa **Conectar**. Repite una vez en cada equipo.
-Opcional: escribe la URL y la clave anon en `index.html`, en la línea `const DBD={url:'',key:''};`. Nunca pongas ahí la contraseña de la cuenta.
+5. En el sistema: **Configuración → Base de datos**, confirma que la URL y la clave pública correspondan al mismo proyecto, escribe el correo y la contraseña de Supabase y pulsa **Conectar**. Repite una vez en cada equipo usando la misma cuenta de Supabase. El usuario y contraseña para entrar a la app son independientes de las credenciales de Supabase.
+La URL y la clave pública del proyecto vinculado a este repositorio vienen precargadas en `index.html`. Si usas otro proyecto, reemplázalas en la línea `const DBD={url:'...',key:'...'};`. Nunca pongas ahí la contraseña de la cuenta.
 
 ## 3. Reloj de entrada y salida
 1. **Configuración → Empleados**: asigna a cada empleado un PIN de 4 a 6 números, sin repetir.
