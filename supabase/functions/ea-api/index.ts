@@ -78,7 +78,7 @@ async function verifySession(token: string) {
 function corsHeaders(origin: string | null) {
   return {
     "Access-Control-Allow-Origin": origin || "*",
-    "Access-Control-Allow-Headers": "authorization,content-type",
+    "Access-Control-Allow-Headers": "apikey,authorization,content-type",
     "Access-Control-Allow-Methods": "POST,OPTIONS",
     "Vary": "Origin",
   };
