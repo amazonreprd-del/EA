@@ -23,6 +23,7 @@ La URL y la clave pública del proyecto vinculado a este repositorio vienen prec
 2. En la tablet de la entrada toca **Marcar entrada o salida** (o abre `.../index.html#marcar`). El empleado escribe su PIN y el sistema marca entrada o salida solo.
 3. Los administradores ven todo en **Asistencia** (quién está trabajando, horas y descarga en CSV) y reciben avisos al marcar (toca **Activar avisos**).
 4. Escribe el WhatsApp del administrador en Configuración para que, al marcar, aparezca el botón **Avisar por WhatsApp**.
+5. Para activar notificaciones en un equipo, instala y abre la app, inicia sesión y en **Asistencia** toca **Activar avisos**. Acepta el permiso y confirma que aparezca la notificación de prueba. En iPhone/iPad se requiere iOS/iPadOS 16.4 o posterior y abrir la app desde la pantalla de inicio. Las alertas internas se procesan mientras la app está abierta; para recibir avisos con la app cerrada se necesita configurar notificaciones push del servidor.
 
 ## 4. Inventario
 - **Inventario → Agregar artículo**: nombre, código, categoría, unidad, existencia inicial, mínimo, costo, precio, suplidor y ubicación.
