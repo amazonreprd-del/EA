@@ -1,0 +1,2 @@
+[functions.ea-api]
+verify_jwt = false

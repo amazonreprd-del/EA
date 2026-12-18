@@ -2,21 +2,26 @@
 
 Cotizaciones, facturas, inventario y reloj de asistencia para puertas, ventanas y vidrios. Un solo archivo (`index.html`), modo oscuro por defecto, funciona sin internet y se sincroniza con Supabase cuando hay conexión.
 
-Archivos (súbelos todos a la raíz del repositorio): `index.html`, `sw.js`, `schema.sql`, `README.md`.
+Archivos de la app: `index.html`, `sw.js`, `schema.sql`, `README.md` y la función en `supabase/functions/ea-api/`.
 
 ## 1. Publicar en GitHub Pages
-1. Sube los 4 archivos a tu repositorio, rama `main`.
+1. Publica los archivos del repositorio, incluida la carpeta `supabase/`, en la rama `main`.
 2. **Settings → Pages → Deploy from a branch → main → / (root)**.
 3. Abre `https://TU-USUARIO.github.io/NOMBRE-DEL-REPO/` con internet una primera vez. Después abre también sin internet.
 4. En el celular: Android, menú ⋮ → Instalar app; iPhone, Compartir → Agregar a pantalla de inicio. Se guarda con tu logo (súbelo en Configuración o en el login).
 
-## 2. Conectar Supabase (gratis)
-1. Crea un proyecto en https://supabase.com.
-2. **SQL Editor → New query**: pega `schema.sql` y pulsa **Run**.
-3. **Authentication → Users → Add user**: crea un correo y contraseña (marca **Auto confirm user**). Es la cuenta de la empresa para la base de datos.
-4. **Project Settings → API**: copia **Project URL** y **anon public key**.
-5. En el sistema: **Configuración → Base de datos**, confirma que la URL y la clave pública correspondan al mismo proyecto, escribe el correo y la contraseña de Supabase y pulsa **Conectar**. Repite una vez en cada equipo usando la misma cuenta de Supabase. El usuario y contraseña para entrar a la app son independientes de las credenciales de Supabase.
-La URL y la clave pública del proyecto vinculado a este repositorio vienen precargadas en `index.html`. Si usas otro proyecto, reemplázalas en la línea `const DBD={url:'...',key:'...'};`. Nunca pongas ahí la contraseña de la cuenta.
+## 2. Sincronización segura automática
+La app usa el proyecto Supabase vinculado al repositorio y las cuentas existentes de **Empleados con acceso**. Cada persona inicia sesión una vez por equipo; luego los cambios se sincronizan automáticamente. No se pide ni se guarda una contraseña de Supabase en los dispositivos.
+
+La función requiere una configuración inicial única en el proyecto `ceshaliwqqzxjnvzifho`. Desde una computadora con Supabase CLI y acceso de administrador:
+1. Ejecuta `supabase login`.
+2. Crea y guarda el secreto de firma: `supabase secrets set EA_SESSION_SECRET="$(openssl rand -hex 32)" --project-ref ceshaliwqqzxjnvzifho`.
+3. Despliega la función: `supabase functions deploy ea-api --project-ref ceshaliwqqzxjnvzifho`. Supabase entrega a la función la clave `service_role` en el servidor; no la copies.
+4. Publica esta versión de la app en GitHub Pages.
+5. Después de que Pages publique la nueva versión, ejecuta `schema.sql` en **SQL Editor**. Esto impide el acceso directo del navegador a la tabla; la función seguirá sincronizando.
+6. En cada dispositivo, inicia sesión con el usuario y contraseña de la app. La sesión queda guardada por 30 días; los cambios se actualizan automáticamente en los otros equipos.
+
+Este procedimiento conserva los datos y usuarios que ya existen en `ea_data`. No borres ni recrees el proyecto o la tabla. Para un proyecto nuevo, primero hay que migrar un usuario y los datos existentes. Nunca pongas la clave `service_role` ni el secreto `EA_SESSION_SECRET` en GitHub, en `index.html` o en un mensaje.
 
 ## 3. Reloj de entrada y salida
 1. **Configuración → Empleados**: asigna a cada empleado un PIN de 4 a 6 números, sin repetir.
@@ -79,7 +84,7 @@ Todo funciona sin conexión (cotizar, facturar, inventario, marcar, imprimir) y 
 
 ## Importante
 - Primer acceso: usuario `admin`, contraseña `admin123`. Cámbiala de inmediato en Configuración.
-- Las contraseñas se guardan cifradas (SHA-256) y las que ya existían se cifran en el primer inicio de sesión. Los PIN del reloj y las APIKEY de WhatsApp se guardan tal cual. Configuración, Asistencia, Por cobrar y Reportes solo los ven los administradores, pero esto protege la comodidad de uso, no es seguridad de servidor: quien tenga acceso al equipo o a la clave de la base de datos puede ver los datos.
-- Para actualizar el sistema, sube el `index.html` nuevo a GitHub y abre la página; si ves la versión vieja, recárgala una o dos veces (el sistema guarda una copia para funcionar sin internet).
+- La Edge Function autentica a cada usuario de la app y mantiene la clave privilegiada de Supabase solo en el servidor. Las contraseñas existentes se migran de texto a SHA-256 cuando se usan; los PIN del reloj y las APIKEY de WhatsApp se guardan tal cual. La configuración y la gestión de usuarios solo las pueden modificar administradores autenticados.
+- Para actualizar el sistema, sube los archivos nuevos a GitHub y abre la página; el service worker cambia su versión de caché al actualizarse.
 - Si dos personas editan lo mismo a la vez, gana el último en guardar.
 - Respaldo manual: **Configuración → Descargar respaldo**.

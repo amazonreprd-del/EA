@@ -1,5 +1,5 @@
 -- Pega esto en Supabase: SQL Editor > New query > Run
-create table if not exists ea_data (
+create table if not exists public.ea_data (
   coll text not null,
   id text not null,
   data jsonb not null,
@@ -7,8 +7,9 @@ create table if not exists ea_data (
   primary key (coll, id)
 );
 
-alter table ea_data enable row level security;
+alter table public.ea_data enable row level security;
 
--- Solo la cuenta de la empresa (usuario autenticado) puede leer y escribir
-create policy "ea acceso autenticado" on ea_data
-  for all to authenticated using (true) with check (true);
+-- El navegador no accede directamente a la tabla; solo la Edge Function usa service_role.
+drop policy if exists "ea acceso autenticado" on public.ea_data;
+revoke all on table public.ea_data from public, anon, authenticated;
+grant all on table public.ea_data to service_role;

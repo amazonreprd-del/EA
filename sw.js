@@ -1,5 +1,5 @@
 // Permite abrir el sistema sin internet después de la primera visita
-const C = 'ea-srl-v4';
+const C = 'ea-srl-v5';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html'])));
   self.skipWaiting();
