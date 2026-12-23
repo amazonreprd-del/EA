@@ -15,15 +15,14 @@ Archivos (súbelos todos a la raíz del repositorio): `index.html`, `sw.js`, `sc
 2. **SQL Editor → New query**: pega `schema.sql` y pulsa **Run**.
 3. **Authentication → Users → Add user**: crea un correo y contraseña (marca **Auto confirm user**). Es la cuenta de la empresa para la base de datos.
 4. **Project Settings → API**: copia **Project URL** y **anon public key**.
-5. En el sistema: **Configuración → Base de datos**, confirma que la URL y la clave pública correspondan al mismo proyecto, escribe el correo y la contraseña de Supabase y pulsa **Conectar**. Repite una vez en cada equipo usando la misma cuenta de Supabase. El usuario y contraseña para entrar a la app son independientes de las credenciales de Supabase.
-La URL y la clave pública del proyecto vinculado a este repositorio vienen precargadas en `index.html`. Si usas otro proyecto, reemplázalas en la línea `const DBD={url:'...',key:'...'};`. Nunca pongas ahí la contraseña de la cuenta.
+5. En el sistema: **Configuración → Base de datos**, pega URL, clave, correo y contraseña, y pulsa **Conectar**. Repite una vez en cada equipo.
+Opcional: escribe la URL y la clave anon en `index.html`, en la línea `const DBD={url:'',key:''};`. Nunca pongas ahí la contraseña de la cuenta.
 
 ## 3. Reloj de entrada y salida
 1. **Configuración → Empleados**: asigna a cada empleado un PIN de 4 a 6 números, sin repetir.
 2. En la tablet de la entrada toca **Marcar entrada o salida** (o abre `.../index.html#marcar`). El empleado escribe su PIN y el sistema marca entrada o salida solo.
 3. Los administradores ven todo en **Asistencia** (quién está trabajando, horas y descarga en CSV) y reciben avisos al marcar (toca **Activar avisos**).
 4. Escribe el WhatsApp del administrador en Configuración para que, al marcar, aparezca el botón **Avisar por WhatsApp**.
-5. Para activar notificaciones en un equipo, instala y abre la app, inicia sesión y en **Asistencia** toca **Activar avisos**. Acepta el permiso y confirma que aparezca la notificación de prueba. En iPhone/iPad se requiere iOS/iPadOS 16.4 o posterior y abrir la app desde la pantalla de inicio. Las alertas internas se procesan mientras la app está abierta; para recibir avisos con la app cerrada se necesita configurar notificaciones push del servidor.
 
 ## 4. Inventario
 - **Inventario → Agregar artículo**: nombre, código, categoría, unidad, existencia inicial, mínimo, costo, precio, suplidor y ubicación.
@@ -61,6 +60,28 @@ Configuración → **Avisos automáticos por WhatsApp**. Usa CallMeBot, un servi
 - Inicio con indicadores (ventas totales, cobrado hoy, facturas emitidas, por cobrar, clientes, productos, cotizaciones), gráfico de ventas por mes y estado de cobro, con datos reales del sistema.
 - Solo se muestran los datos que el sistema ya tiene: no hay gastos, balance general, métodos de pago ni correo de clientes porque esos datos no existen.
 
+## 4.5 Apuntes rápidos (libreta de obra)
+- **Herramientas → Apuntes rápidos → Nueva libreta**: título o cliente, dirección, fecha y unidad (cm, mm o pulgadas).
+- **Anotar rápido:** código (se sugiere A1, A2, A3… pero lo puedes escribir como quieras), ubicación (baño, cocina…), cantidad de hojas, ancho y alto. Enter guarda y deja listo el siguiente.
+- Cada apunte se edita directamente en la tabla y se elimina con la ✕.
+- **Resúmenes automáticos:** total de hojas, área total en m², resumen por ubicación (por baño) y resumen por medida.
+- **Libreta de obra:** espacio para escribir apuntes libres, con renglones, que se guardan solos.
+- **Ver, imprimir o PDF:** hoja profesional con tu logo, datos del cliente, tabla, resúmenes y notas. También se envía por WhatsApp, se descarga en CSV (Excel) y se puede **pasar a cotización** con las medidas ya cargadas.
+
+## 4.6 Gastos, balance, métodos de pago y correo
+- **Gastos** (administradores): registra concepto, categoría, suplidor, monto y método; filtro por período, gráfico por categoría y descarga en CSV.
+- **Balance:** cobrado menos gastos, en Inicio, Gastos y Reportes. Es una cifra de gestión, no un estado contable.
+- **Pagos:** al registrar un pago eliges monto, método (efectivo, transferencia, tarjeta, cheque), fecha y referencia. Los pagos salen en la factura y en los reportes.
+- **Clientes** tienen correo; desde la factura puedes abrir un correo listo para enviar (el PDF lo adjuntas tú).
+
+## 4.7 Empleados, marca de agua y PDF
+- **Empleados** (administradores): ficha de cada trabajador (nombre, cargo, cédula, teléfono, correo, dirección, ingreso, tarifa por hora, notas, foto), horas y días trabajados en el período, pago estimado, y edición de jornadas (corregir, agregar o eliminar entradas y salidas). PDF y CSV de horas.
+- **Marca de agua** (opcional): en Configuración elige sin marca, logo o texto; en cada factura o cotización puedes encenderla o apagarla con el botón **Marca de agua**.
+- **Logo:** se sube solo en Configuración y lo ven todos los usuarios (login, menú, documentos y PDF).
+- **Primer inicio de sesión:** si entras con la contraseña inicial, el sistema te pide cambiarla.
+- **Editar horas de entrada y salida:** en **Asistencia** cada fila tiene **Editar** (corregir, eliminar) y arriba **Agregar jornada**; también desde el perfil de cada empleado.
+- Los PDF del inventario y de horas llevan tu logo, datos de la empresa, resumen, tabla con filas alternas y pie con número de página.
+
 ## 5. RNC: que salga el nombre del cliente
 1. Al escribir un RNC sin padrón cargado, el formulario ofrece **Descargar y cargar**. Si la DGII no permite la descarga automática desde el navegador, ve a **Configuración → Padrón de RNC**, descarga el archivo de la DGII y cárgalo (no hace falta descomprimir el zip).
 2. Se hace una vez por equipo (tarda cerca de un minuto) y luego funciona sin internet. Vuelve a cargarlo de vez en cuando para tener los contribuyentes nuevos.
@@ -79,7 +100,7 @@ En Configuración elige el **Tamaño de papel** (Carta o A4). Al imprimir deja l
 Todo funciona sin conexión (cotizar, facturar, inventario, marcar, imprimir) y se guarda en el equipo; al volver el internet se sincroniza solo. “Compartir imagen” y los envíos por WhatsApp necesitan internet.
 
 ## Importante
-- Primer acceso: usuario `admin`, contraseña `admin123`. Cámbiala de inmediato en Configuración.
+- Primer acceso: usuario `admin`, contraseña `admin123` (el login ya no lo muestra). El sistema te pide cambiarla al entrar.
 - Las contraseñas se guardan cifradas (SHA-256) y las que ya existían se cifran en el primer inicio de sesión. Los PIN del reloj y las APIKEY de WhatsApp se guardan tal cual. Configuración, Asistencia, Por cobrar y Reportes solo los ven los administradores, pero esto protege la comodidad de uso, no es seguridad de servidor: quien tenga acceso al equipo o a la clave de la base de datos puede ver los datos.
 - Para actualizar el sistema, sube el `index.html` nuevo a GitHub y abre la página; si ves la versión vieja, recárgala una o dos veces (el sistema guarda una copia para funcionar sin internet).
 - Si dos personas editan lo mismo a la vez, gana el último en guardar.
