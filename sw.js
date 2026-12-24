@@ -1,28 +1,43 @@
-// Permite abrir el sistema sin internet después de la primera visita
-const C = 'ea-srl-v8';
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'index.html'])));
+const CACHE = 'cr-tech-v1';
+const APP_FILES = ['./', './index.html'];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(APP_FILES)));
   self.skipWaiting();
 });
-self.addEventListener('activate', e => {
-  e.waitUntil(Promise.all([
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== C).map(k => caches.delete(k)))),
-    clients.claim()
+
+self.addEventListener('activate', event => {
+  event.waitUntil(Promise.all([
+    caches.keys().then(keys => Promise.all(
+      keys.filter(key => key !== CACHE).map(key => caches.delete(key))
+    )),
+    self.clients.claim()
   ]));
 });
-self.addEventListener('fetch', e => {
-  const r = e.request;
-  if (r.method !== 'GET' || !r.url.startsWith(self.location.origin)) return;
-  if (r.mode === 'navigate' || new URL(r.url).pathname.endsWith('/index.html') || new URL(r.url).pathname.endsWith('/')) {
-    e.respondWith(fetch(r).then(x => {
-      if (x.ok) caches.open(C).then(c => c.put(r, x.clone()));
-      return x;
-    }).catch(() => caches.open(C).then(c => c.match(r).then(hit => hit || c.match('./index.html')))));
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(fetch(request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE).then(cache => cache.put(request, copy));
+      }
+      return response;
+    }).catch(async () => {
+      const cache = await caches.open(CACHE);
+      return await cache.match(request) || await cache.match('./index.html');
+    }));
     return;
   }
-  e.respondWith(caches.open(C).then(async c => {
-    const hit = await c.match(r);
-    const net = fetch(r).then(x => { if (x.ok) c.put(r, x.clone()); return x; }).catch(() => hit);
-    return hit || net;
+
+  event.respondWith(caches.open(CACHE).then(async cache => {
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok) cache.put(request, response.clone());
+    return response;
   }));
 });
